@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRN Logística S.A. de C.V. — Transporte · Melaza · Básculas</title>
+  <meta name="description" content="MRN Logística S.A. de C.V. — Transporte de carga, distribución de melaza y sistemas de pesaje industrial en México." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --steel:   #1C3350;
+      --mid:     #2E5E8E;
+      --accent:  #C8A84B;   /* oro industrial */
+      --light:   #EAF0F6;
+      --white:   #FFFFFF;
+      --gray:    #6B7B8D;
+      --text:    #1A2733;
+      --ff-head: 'Barlow Condensed', sans-serif;
+      --ff-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); color: var(--text); background: var(--white); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(13,27,42,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,168,75,0.25);
+    }
+    .nav-logo {
+      font-family: var(--ff-head); font-size: 1.5rem; font-weight: 800;
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--ff-head); font-size: 1rem; font-weight: 600;
+      color: rgba(255,255,255,0.75); text-decoration: none; letter-spacing: 0.06em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: var(--navy);
+      padding: 8px 20px; border-radius: 3px;
+      font-family: var(--ff-head); font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 60%, #1a3a5c 100%);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 5vw 60px;
+      position: relative; overflow: hidden;
+    }
+    #inicio::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-eyebrow {
+      font-family: var(--ff-head); font-size: 0.85rem; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: var(--ff-head); font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800; line-height: 0.95; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.01em;
+      max-width: 14ch; margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--accent); font-style: normal; }
+    .hero-sub {
+      font-size: 1.1rem; color: rgba(255,255,255,0.65);
+      max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: var(--navy);
+      padding: 14px 32px; border-radius: 3px;
+      font-family: var(--ff-head); font-weight: 700; font-size: 1.05rem;
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.4); color: var(--white);
+      padding: 14px 32px; border-radius: 3px;
+      font-family: var(--ff-head); font-weight: 600; font-size: 1.05rem;
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: var(--ff-head); font-size: 2.5rem; font-weight: 800;
+      color: var(--accent); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 90px 5vw; }
+    .section-eyebrow {
+      font-family: var(--ff-head); font-size: 0.8rem; font-weight: 700;
+      color: var(--mid); letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--ff-head); font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800; line-height: 1.05; text-transform: uppercase;
+      color: var(--navy); margin-bottom: 1.25rem;
+    }
+    .section-desc {
+      font-size: 1rem; color: var(--gray); max-width: 560px;
+      line-height: 1.75; margin-bottom: 3rem;
+    }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--light); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px; background: #c9d4de;
+    }
+    .service-card {
+      background: var(--white); padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 3px; background: var(--accent);
+      transition: width 0.3s;
+    }
+    .service-card:hover::after { width: 100%; }
+    .service-icon {
+      font-size: 2.5rem; margin-bottom: 1.25rem; display: block;
+    }
+    .service-name {
+      font-family: var(--ff-head); font-size: 1.5rem; font-weight: 700;
+      color: var(--navy); text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+    .service-list {
+      list-style: none; margin-top: 1.25rem;
+    }
+    .service-list li {
+      font-size: 0.85rem; color: var(--text); padding: 6px 0;
+      border-bottom: 1px solid var(--light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .service-list li::before { content: '▸'; color: var(--accent); font-size: 0.75rem; }
+
+    /* ── TRANSPORTE ── */
+    #transporte { background: var(--navy); color: var(--white); }
+    #transporte .section-title { color: var(--white); }
+    #transporte .section-eyebrow { color: var(--accent); }
+    #transporte .section-desc { color: rgba(255,255,255,0.6); }
+    .transport-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .route-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px; padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .route-title {
+      font-family: var(--ff-head); font-weight: 700; font-size: 1.1rem;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .route-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .fleet-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .spec-item {
+      background: rgba(200,168,75,0.1); border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+    }
+    .spec-val {
+      font-family: var(--ff-head); font-size: 1.8rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .spec-key { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* ── MELAZA ── */
+    #melaza { background: var(--white); }
+    .melaza-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .melaza-visual {
+      background: linear-gradient(145deg, #3d1f00 0%, #7a3d00 50%, #c8640a 100%);
+      border-radius: 6px; height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative; overflow: hidden;
+    }
+    .melaza-visual::before {
+      content: 'MELAZA'; position: absolute;
+      font-family: var(--ff-head); font-size: 5rem; font-weight: 800;
+      color: rgba(255,255,255,0.06); letter-spacing: 0.1em;
+    }
+    .melaza-specs { margin-top: 2rem; }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--light);
+      font-size: 0.9rem;
+    }
+    .spec-row-key { color: var(--gray); }
+    .spec-row-val { font-weight: 600; color: var(--navy); }
+
+    /* ── BÁSCULAS ── */
+    #basculas { background: var(--light); }
+    .basculas-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .bascula-card {
+      background: var(--white); border-radius: 4px; padding: 2rem;
+      border-top: 4px solid var(--mid);
+      transition: box-shadow 0.2s;
+    }
+    .bascula-card:hover { box-shadow: 0 8px 32px rgba(13,27,42,0.12); }
+    .bascula-card.featured { border-top-color: var(--accent); }
+    .bascula-tag {
+      display: inline-block;
+      font-family: var(--ff-head); font-size: 0.7rem; font-weight: 700;
+      background: var(--accent); color: var(--navy);
+      padding: 3px 10px; border-radius: 2px; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .bascula-name {
+      font-family: var(--ff-head); font-size: 1.3rem; font-weight: 700;
+      color: var(--navy); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .bascula-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.25rem; }
+    .bascula-features { list-style: none; }
+    .bascula-features li {
+      font-size: 0.82rem; color: var(--text); padding: 5px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .bascula-features li::before { content: '✓'; color: var(--mid); font-weight: 700; }
+
+    /* ── NOSOTROS ── */
+    #nosotros {
+      background: var(--steel); color: var(--white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    #nosotros .section-title { color: var(--white); }
+    #nosotros .section-eyebrow { color: var(--accent); }
+    #nosotros .section-desc { color: rgba(255,255,255,0.65); max-width: none; }
+    .timeline { margin-top: 2rem; }
+    .tl-item {
+      display: flex; gap: 1.5rem; margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .tl-year {
+      font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700;
+      color: var(--accent); min-width: 60px;
+    }
+    .tl-text { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--white); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    .contact-info-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.75rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; background: var(--light); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-label {
+      font-family: var(--ff-head); font-size: 0.75rem; font-weight: 700;
+      color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .contact-value { font-size: 0.95rem; color: var(--navy); font-weight: 500; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid #dde4ec; border-radius: 3px;
+      font-family: var(--ff-body); font-size: 0.95rem; color: var(--text);
+      background: var(--white); transition: border-color 0.2s;
+      outline: none;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus { border-color: var(--mid); }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .btn-send {
+      background: var(--navy); color: var(--white);
+      padding: 14px 32px; border: none; border-radius: 3px; cursor: pointer;
+      font-family: var(--ff-head); font-weight: 700; font-size: 1.05rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s; align-self: flex-start;
+    }
+    .btn-send:hover { background: var(--mid); }
+
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: white;
+      padding: 12px 24px; border-radius: 3px; text-decoration: none;
+      font-family: var(--ff-head); font-weight: 700; font-size: 1rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: opacity 0.2s; margin-top: 1rem;
+    }
+    .whatsapp-btn:hover { opacity: 0.88; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.5);
+      padding: 2.5rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: 0.82rem;
+    }
+    .footer-logo {
+      font-family: var(--ff-head); font-size: 1.2rem; font-weight: 800;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--accent); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .transport-grid,
+      .melaza-layout,
+      #nosotros,
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+      .fleet-specs { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MRN<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#transporte">Transporte</a></li>
+    <li><a href="melaza.html">Melaza</a></li>
+    <li><a href="basculas.html">Básculas</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <p class="hero-eyebrow">MRN Logística S.A. de C.V. — Córdoba, Veracruz · Soconusco, Chiapas</p>
+  <h1 class="hero-title">Mover México <em>mueve</em> a MRN</h1>
+  <p class="hero-sub">Transporte de carga pesada, distribución de melaza y sistemas de pesaje industrial. Presencia en el corredor Córdoba–Soconusco.</p>
+  <div class="hero-btns">
+    <a href="#servicios" class="btn-primary">Ver servicios</a>
+    <a href="#contacto" class="btn-outline">Solicitar cotización</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">100 T</div>
+      <div class="stat-label">Capacidad de báscula</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Estados de operación</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Divisiones de negocio</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <p class="section-eyebrow">Lo que hacemos</p>
+  <h2 class="section-title">Tres divisiones,<br>una empresa</h2>
+  <p class="section-desc">MRN opera de forma integrada para ofrecer soluciones logísticas y agroindustriales en el sureste de México.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🚛</span>
+      <div class="service-name">Transporte</div>
+      <p class="service-desc">Flota de camiones pesados en la ruta Córdoba–Soconusco. Carga general y especializada.</p>
+      <ul class="service-list">
+        <li>Camiones Volvo VNL</li>
+        <li>Carga refrigerada y seca</li>
+        <li>Monitoreo GPS en tiempo real</li>
+        <li>Ruta Veracruz–Chiapas</li>
+      </ul>
+      <a href="#transporte" style="display:inline-block; margin-top:1.5rem; font-family:var(--ff-head); font-size:0.9rem; font-weight:700; color:var(--mid); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;">Ver más →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🍯</span>
+      <div class="service-name">Melaza</div>
+      <p class="service-desc">Distribución y comercialización de melaza de caña para ganadería, fermentación e industria.</p>
+      <ul class="service-list">
+        <li>Melaza para ganado bovino</li>
+        <li>Melaza industrial</li>
+        <li>Entregas en pipas y tambos</li>
+        <li>Zona Soconusco y Veracruz</li>
+      </ul>
+      <a href="melaza.html" style="display:inline-block; margin-top:1.5rem; font-family:var(--ff-head); font-size:0.9rem; font-weight:700; color:var(--mid); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;">Ver página de Melaza →</a>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚖️</span>
+      <div class="service-name">Básculas</div>
+      <p class="service-desc">Sistemas de pesaje para ganado, camiones y uso industrial. Básculas propias y servicio técnico.</p>
+      <ul class="service-list">
+        <li>Báscula camionera 100 toneladas</li>
+        <li>Báscula animal electrónica</li>
+        <li>Servicio de calibración</li>
+        <li>Impresión de tickets y reportes</li>
+      </ul>
+      <a href="basculas.html" style="display:inline-block; margin-top:1.5rem; font-family:var(--ff-head); font-size:0.9rem; font-weight:700; color:var(--mid); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;">Ver página de Básculas →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORTE -->
+<section id="transporte">
+  <div class="transport-grid">
+    <div>
+      <p class="section-eyebrow">División Transporte</p>
+      <h2 class="section-title">Carga pesada<br>en el<br>corredor sur</h2>
+      <p class="section-desc">Operamos la ruta Córdoba–Soconusco con flota propia, cobertura en Veracruz, Oaxaca y Chiapas.</p>
+      <div class="fleet-specs">
+        <div class="spec-item">
+          <div class="spec-val">VNL</div>
+          <div class="spec-key">Flota Volvo</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val">GPS</div>
+          <div class="spec-key">Monitoreo</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val">24/7</div>
+          <div class="spec-key">Disponibilidad</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-val">3</div>
+          <div class="spec-key">Estados</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="route-card">
+        <div class="route-title">🔵 Ruta principal</div>
+        <div class="route-desc">Córdoba, Veracruz → Mapastepec, Chiapas<br>Distancia: ~700 km · Tiempo estimado: 10–12 hrs</div>
+      </div>
+      <div class="route-card">
+        <div class="route-title">🟡 Ruta alterna</div>
+        <div class="route-desc">Córdoba → Costa de Oaxaca → Soconusco<br>Acceso a ingenios azucareros y granjas</div>
+      </div>
+      <div class="route-card">
+        <div class="route-title">📦 Tipos de carga</div>
+        <div class="route-desc">Melaza en pipa · Sales minerales · Insumos agropecuarios · Carga general · Maquinaria agrícola</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MELAZA -->
+<section id="melaza">
+  <div class="melaza-layout">
+    <div class="melaza-visual">🍯</div>
+    <div>
+      <p class="section-eyebrow">División Melaza</p>
+      <h2 class="section-title">Melaza de caña<br>directo del ingenio</h2>
+      <p class="section-desc">Distribuimos melaza de alta calidad para alimentación animal, fermentación artesanal e industria. Abastecemos a productores del Soconusco y la costa de Chiapas.</p>
+      <div class="melaza-specs">
+        <div class="spec-row">
+          <span class="spec-row-key">Origen</span>
+          <span class="spec-row-val">Ingenios de Veracruz</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-row-key">Presentación</span>
+          <span class="spec-row-val">Pipa, tambo 200 L, granel</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-row-key">Uso principal</span>
+          <span class="spec-row-val">Ganadería, fermentación</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-row-key">Zona de entrega</span>
+          <span class="spec-row-val">Chiapas · Veracruz · Oaxaca</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-row-key">Pedido mínimo</span>
+          <span class="spec-row-val">Consultar con ventas</span>
+        </div>
+      </div>
+      <a href="#contacto" class="btn-primary" style="display:inline-block; margin-top:2rem; text-decoration:none;">Solicitar cotización</a>
+    </div>
+  </div>
+</section>
+
+<!-- BÁSCULAS -->
+<section id="basculas">
+  <p class="section-eyebrow">División Básculas · MRN Agro</p>
+  <h2 class="section-title">Pesaje preciso<br>para el campo</h2>
+  <p class="section-desc">Desde la báscula camionera hasta la báscula animal electrónica con impresora Bluetooth. Tecnología propia desarrollada en MRN.</p>
+  <div class="basculas-grid">
+    <div class="bascula-card featured">
+      <span class="bascula-tag">⭐ Producto estrella</span>
+      <div class="bascula-name">Báscula Animal MRN v3.4</div>
+      <p class="bascula-desc">Sistema electrónico de pesaje para ganado bovino con pantalla TFT, Bluetooth e impresión de tickets.</p>
+      <ul class="bascula-features">
+        <li>Pantalla TFT ILI9341 a color</li>
+        <li>Impresora Bluetooth portátil</li>
+        <li>4 entradas RS-232 para celdas</li>
+        <li>Registros por animal / fecha</li>
+        <li>Operación con batería</li>
+      </ul>
+    </div>
+    <div class="bascula-card">
+      <div class="bascula-name">Báscula Camionera 100 T</div>
+      <p class="bascula-desc">Plataforma de pesaje para vehículos pesados con sistema de control y emisión de tickets.</p>
+      <ul class="bascula-features">
+        <li>Capacidad 100 toneladas</li>
+        <li>Control ESP32 industrial</li>
+        <li>Impresión de comprobantes</li>
+        <li>Registro de operadores</li>
+        <li>Reporte por turno</li>
+      </ul>
+    </div>
+    <div class="bascula-card">
+      <div class="bascula-name">Servicio de Calibración</div>
+      <p class="bascula-desc">Calibración y mantenimiento de básculas industriales y agrícolas en la región Soconusco–Veracruz.</p>
+      <ul class="bascula-features">
+        <li>Dictamen técnico oficial</li>
+        <li>Celdas de carga industriales</li>
+        <li>Reparación de indicadores</li>
+        <li>Visita a domicilio</li>
+        <li>Servicio preventivo y correctivo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div>
+    <p class="section-eyebrow">Quiénes somos</p>
+    <h2 class="section-title">Raíces en<br>Veracruz,<br>alcance en<br>el sureste</h2>
+    <p class="section-desc">MRN Logística S.A. de C.V. nació en Córdoba, Veracruz, con la misión de conectar productores del sureste con los mercados del centro del país. Hoy operamos transporte, agro e industria pesada bajo una sola razón social.</p>
+    <p class="section-desc" style="margin-top:1rem;">Nuestra oficina en Córdoba es la base de operaciones para transporte y administración, mientras que Mapastepec, Chiapas, es nuestro centro de operaciones agroindustriales.</p>
+  </div>
+  <div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">VER.</div>
+        <div class="tl-text"><strong style="color:white">Córdoba, Veracruz</strong><br>Calle 27 No. 505, Int. 3, Col. San Cayetano<br>Tel: 271-134-0478</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">CHIS.</div>
+        <div class="tl-text"><strong style="color:white">Mapastepec, Chiapas</strong><br>Región Soconusco<br>Centro de operaciones MRN Agro</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">SAT</div>
+        <div class="tl-text"><strong style="color:white">MRN Logística S.A. de C.V.</strong><br>Empresa constituida legalmente, con RFC y facturación electrónica CFDI 4.0</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">24/7</div>
+        <div class="tl-text"><strong style="color:white">Atención continua</strong><br>Coordinación de flota y despacho de productos con seguimiento en tiempo real</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-eyebrow">Contacto</p>
+  <h2 class="section-title">Hablemos de<br>su proyecto</h2>
+  <div class="contact-layout">
+    <div>
+      <p class="section-desc">Para cotizaciones de flete, pedidos de melaza o información sobre básculas, contáctenos directamente.</p>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Oficina principal</div>
+          <div class="contact-value">Calle 27 No. 505, Int. 3, Col. San Cayetano<br>Córdoba, Veracruz</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Teléfono</div>
+          <div class="contact-value">271-134-0478</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Correo electrónico</div>
+          <div class="contact-value">Mrnlogistica1@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🌿</div>
+        <div>
+          <div class="contact-label">Operaciones Chiapas</div>
+          <div class="contact-value">Mapastepec, Chiapas<br>Región Soconusco</div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/5212711340478?text=Hola%20MRN%20Logística%2C%20me%20interesa%20conocer%20sus%20servicios" class="whatsapp-btn" target="_blank">
+        💬 Escribir por WhatsApp
+      </a>
+    </div>
+
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Nombre completo" required />
+        <input type="tel" placeholder="Teléfono o WhatsApp" />
+        <input type="email" placeholder="Correo electrónico" />
+        <select>
+          <option value="">— Servicio de interés —</option>
+          <option>Flete / Transporte</option>
+          <option>Melaza</option>
+          <option>Báscula Animal</option>
+          <option>Báscula Camionera</option>
+          <option>Calibración de báscula</option>
+          <option>Otro</option>
+        </select>
+        <textarea placeholder="Cuéntenos qué necesita (cantidad, zona de entrega, fecha, etc.)"></textarea>
+        <button type="submit" class="btn-send">Enviar mensaje</button>
+      </form>
+      <p id="form-msg" style="margin-top:1rem; color:#2E5E8E; font-weight:600; display:none;">
+        ✅ Mensaje enviado. Le contactaremos pronto.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MRN<span>.</span> Logística S.A. de C.V.</div>
+  <div style="display:flex; gap:1.5rem;">
+    <a href="melaza.html" style="color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.8rem; transition:color 0.2s;">MRN Melaza</a>
+    <a href="basculas.html" style="color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.8rem; transition:color 0.2s;">MRN Básculas</a>
+  </div>
+  <div>© 2026 MRN Logística. Todos los derechos reservados.</div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+    e.target.reset();
+  }
+
+  // Nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--accent)' : 'rgba(255,255,255,0.75)';
+    });
+  });
+</script>
+</body>
+</html>

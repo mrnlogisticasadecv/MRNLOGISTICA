@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRN Transporte — Carga Pesada Córdoba · Soconusco · Chiapas · Veracruz</title>
+  <meta name="description" content="MRN Transporte opera flota de camiones pesados Volvo VNL en el corredor Córdoba–Soconusco. Carga general, melaza y agroinsumos en Veracruz, Oaxaca y Chiapas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --steel:   #1C3350;
+      --mid:     #2E5E8E;
+      --accent:  #C8A84B;
+      --light:   #EAF0F6;
+      --white:   #FFFFFF;
+      --gray:    #6B7B8D;
+      --text:    #1A2733;
+      --ff-head: 'Barlow Condensed', sans-serif;
+      --ff-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(13,27,42,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,168,75,0.25);
+    }
+    .nav-logo { font-family: var(--ff-head); font-size: 1.5rem; font-weight: 800; color: var(--white); letter-spacing: 0.04em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: var(--ff-head); font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.75); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: var(--navy); padding: 8px 20px; border-radius: 3px; font-family: var(--ff-head); font-weight: 700; font-size: 0.95rem; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.2s; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* HERO */
+    #inicio {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #060f18 0%, var(--navy) 40%, var(--steel) 100%);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 5vw 60px; position: relative; overflow: hidden;
+    }
+    /* Líneas de carretera decorativas */
+    #inicio::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 6px;
+      background: repeating-linear-gradient(90deg, var(--accent) 0px, var(--accent) 60px, transparent 60px, transparent 100px);
+      opacity: 0.4;
+    }
+    #inicio::after {
+      content: '🚛';
+      position: absolute; right: 3vw; bottom: 8%;
+      font-size: clamp(8rem, 20vw, 20rem);
+      opacity: 0.06; pointer-events: none; line-height: 1;
+      filter: grayscale(1);
+    }
+    .hero-eyebrow { font-family: var(--ff-head); font-size: 0.85rem; font-weight: 600; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero-title { font-family: var(--ff-head); font-size: clamp(3rem, 9vw, 8rem); font-weight: 800; line-height: 0.92; color: var(--white); text-transform: uppercase; max-width: 12ch; margin-bottom: 1.5rem; }
+    .hero-title em { color: var(--accent); font-style: normal; display: block; }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.65); max-width: 500px; line-height: 1.7; margin-bottom: 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: var(--navy); padding: 14px 32px; border-radius: 3px; font-family: var(--ff-head); font-weight: 700; font-size: 1.05rem; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,0.4); color: var(--white); padding: 14px 32px; border-radius: 3px; font-family: var(--ff-head); font-weight: 600; font-size: 1.05rem; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: border-color 0.2s, color 0.2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; flex-wrap: wrap; }
+    .stat-num { font-family: var(--ff-head); font-size: 2.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    /* SECTIONS */
+    section { padding: 90px 5vw; }
+    .section-eyebrow { font-family: var(--ff-head); font-size: 0.8rem; font-weight: 700; color: var(--mid); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .section-title { font-family: var(--ff-head); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--navy); margin-bottom: 1.25rem; }
+    .section-desc { font-size: 1rem; color: var(--gray); max-width: 560px; line-height: 1.75; margin-bottom: 3rem; }
+
+    /* SERVICIOS */
+    #servicios { background: var(--light); }
+    .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; background: #c9d4de; }
+    .serv-card { background: var(--white); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: transform 0.2s; }
+    .serv-card:hover { transform: translateY(-4px); }
+    .serv-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--accent); transition: width 0.3s; }
+    .serv-card:hover::after { width: 100%; }
+    .serv-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+    .serv-name { font-family: var(--ff-head); font-size: 1.4rem; font-weight: 700; color: var(--navy); text-transform: uppercase; margin-bottom: 0.75rem; }
+    .serv-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+    .serv-list { list-style: none; margin-top: 1.25rem; }
+    .serv-list li { font-size: 0.83rem; color: var(--text); padding: 6px 0; border-bottom: 1px solid var(--light); display: flex; align-items: center; gap: 8px; }
+    .serv-list li::before { content: '▸'; color: var(--accent); font-size: 0.75rem; }
+
+    /* FLOTA */
+    #flota { background: var(--navy); color: var(--white); }
+    #flota .section-title { color: var(--white); }
+    #flota .section-eyebrow { color: var(--accent); }
+    #flota .section-desc { color: rgba(255,255,255,0.6); }
+    .flota-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .volvo-visual {
+      background: linear-gradient(145deg, #0a1520 0%, #1a3050 100%);
+      border: 1px solid rgba(200,168,75,0.2);
+      border-radius: 6px; padding: 3rem 2rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .volvo-visual::before {
+      content: 'VOLVO VNL';
+      position: absolute; top: 1rem; left: 50%; transform: translateX(-50%);
+      font-family: var(--ff-head); font-size: 0.7rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.3em;
+    }
+    .volvo-emoji { font-size: 6rem; display: block; margin: 1rem 0; filter: drop-shadow(0 0 20px rgba(200,168,75,0.3)); }
+    .volvo-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); margin-top: 2rem; border-radius: 3px; overflow: hidden; }
+    .vs-item { background: rgba(255,255,255,0.04); padding: 1rem; text-align: left; }
+    .vs-label { font-family: var(--ff-head); font-size: 0.65rem; font-weight: 700; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3px; }
+    .vs-val { font-size: 0.88rem; color: var(--white); font-weight: 500; }
+    .flota-features { list-style: none; }
+    .flota-features li { display: flex; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); align-items: flex-start; }
+    .flota-features li:last-child { border-bottom: none; }
+    .feat-icon { font-size: 1.3rem; min-width: 2rem; }
+    .feat-title { font-family: var(--ff-head); font-size: 1rem; font-weight: 700; color: var(--white); text-transform: uppercase; margin-bottom: 3px; }
+    .feat-desc { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* RUTAS */
+    #rutas { background: var(--white); }
+    .rutas-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .ruta-card { border-left: 4px solid var(--mid); padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; background: var(--light); border-radius: 0 4px 4px 0; transition: border-left-color 0.2s; }
+    .ruta-card:hover { border-left-color: var(--accent); }
+    .ruta-card.principal { border-left-color: var(--accent); background: rgba(200,168,75,0.07); }
+    .ruta-badge { display: inline-block; font-family: var(--ff-head); font-size: 0.65rem; font-weight: 700; background: var(--accent); color: var(--navy); padding: 2px 8px; border-radius: 2px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .ruta-nombre { font-family: var(--ff-head); font-size: 1.2rem; font-weight: 700; color: var(--navy); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .ruta-tramo { font-size: 0.85rem; color: var(--mid); font-weight: 600; margin-bottom: 0.5rem; }
+    .ruta-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+    .ruta-data { display: flex; gap: 1.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .ruta-dato { font-size: 0.78rem; color: var(--gray); }
+    .ruta-dato strong { color: var(--navy); }
+
+    .tipos-carga { margin-top: 1rem; }
+    .carga-item { display: flex; align-items: center; gap: 1rem; padding: 14px 0; border-bottom: 1px solid var(--light); }
+    .carga-item:last-child { border-bottom: none; }
+    .carga-icon { font-size: 1.5rem; min-width: 2rem; text-align: center; }
+    .carga-name { font-family: var(--ff-head); font-size: 1rem; font-weight: 700; color: var(--navy); text-transform: uppercase; }
+    .carga-desc { font-size: 0.8rem; color: var(--gray); margin-top: 2px; }
+
+    /* TECNOLOGIA */
+    #tecnologia { background: var(--light); }
+    .tec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .tec-card { background: var(--white); padding: 2rem; border-radius: 3px; border-top: 4px solid var(--mid); transition: box-shadow 0.2s; }
+    .tec-card:hover { box-shadow: 0 8px 28px rgba(13,27,42,0.1); }
+    .tec-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .tec-name { font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700; color: var(--navy); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .tec-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.6; }
+
+    /* PROCESO */
+    #proceso { background: var(--steel); color: var(--white); }
+    #proceso .section-title { color: var(--white); }
+    #proceso .section-eyebrow { color: var(--accent); }
+    .proceso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; }
+    .paso-card { padding: 2.5rem 2rem; border-right: 1px solid rgba(255,255,255,0.08); position: relative; }
+    .paso-card:last-child { border-right: none; }
+    .paso-num { font-family: var(--ff-head); font-size: 4rem; font-weight: 800; color: rgba(200,168,75,0.2); line-height: 1; margin-bottom: 1rem; }
+    .paso-title { font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .paso-desc { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* CONTACTO */
+    #contacto { background: var(--white); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.75rem; }
+    .contact-icon { width: 44px; height: 44px; background: var(--light); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-label { font-family: var(--ff-head); font-size: 0.75rem; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .contact-value { font-size: 0.95rem; color: var(--navy); font-weight: 500; line-height: 1.5; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form input, .contact-form textarea, .contact-form select { width: 100%; padding: 12px 16px; border: 1.5px solid #dde4ec; border-radius: 3px; font-family: var(--ff-body); font-size: 0.95rem; color: var(--text); background: var(--white); outline: none; transition: border-color 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--mid); }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .btn-send { background: var(--navy); color: var(--white); padding: 14px 32px; border: none; border-radius: 3px; cursor: pointer; font-family: var(--ff-head); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.2s; align-self: flex-start; }
+    .btn-send:hover { background: var(--mid); }
+    .whatsapp-btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 12px 24px; border-radius: 3px; text-decoration: none; font-family: var(--ff-head); font-weight: 700; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.2s; margin-top: 1rem; }
+    .whatsapp-btn:hover { opacity: 0.88; }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255,255,255,0.5); padding: 2.5rem 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; }
+    .footer-logo { font-family: var(--ff-head); font-size: 1.2rem; font-weight: 800; color: var(--white); }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .flota-layout, .rutas-layout, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .proceso-grid { grid-template-columns: 1fr 1fr; }
+      .paso-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .hero-stats { gap: 1.5rem; }
+      .volvo-specs-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MRN <span>Transporte</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#flota">Flota</a></li>
+    <li><a href="#rutas">Rutas</a></li>
+    <li><a href="#tecnologia">Tecnología</a></li>
+    <li><a href="index.html" style="color:rgba(255,255,255,0.4); font-size:0.85rem;">← MRN Logística</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Solicitar flete</a>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <p class="hero-eyebrow">MRN Logística S.A. de C.V. — División Transporte</p>
+  <h1 class="hero-title">Carga pesada <em>en el sur</em></h1>
+  <p class="hero-sub">Flota propia Volvo VNL en el corredor Córdoba–Soconusco. Transporte de melaza, insumos agropecuarios y carga general con cobertura en Veracruz, Oaxaca y Chiapas.</p>
+  <div class="hero-btns">
+    <a href="#contacto" class="btn-primary">Solicitar flete</a>
+    <a href="#rutas" class="btn-outline">Ver rutas</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">VNL</div>
+      <div class="stat-label">Flota Volvo</div>
+    </div>
+    <div>
+      <div class="stat-num">700+</div>
+      <div class="stat-label">Km ruta principal</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Estados cubiertos</div>
+    </div>
+    <div>
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Operación continua</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <p class="section-eyebrow">¿Qué transportamos?</p>
+  <h2 class="section-title">Especialistas en<br>carga del sureste</h2>
+  <p class="section-desc">Más de una década moviendo carga en el corredor Veracruz–Chiapas. Conocemos las rutas, los tiempos y los requerimientos del campo y la industria.</p>
+  <div class="servicios-grid">
+    <div class="serv-card">
+      <span class="serv-icon">🍯</span>
+      <div class="serv-name">Melaza y líquidos</div>
+      <p class="serv-desc">Transporte en pipa de melaza de caña desde ingenios de Veracruz hasta el Soconusco y la costa chiapaneca.</p>
+      <ul class="serv-list">
+        <li>Pipas especializadas</li>
+        <li>Melaza para ganadería e industria</li>
+        <li>Descarga directa en rancho</li>
+        <li>Control de temperatura y viscosidad</li>
+      </ul>
+    </div>
+    <div class="serv-card">
+      <span class="serv-icon">🌾</span>
+      <div class="serv-name">Insumos agropecuarios</div>
+      <p class="serv-desc">Sales minerales, alimentos balanceados, suplementos ganaderos y equipo agrícola para productores del Soconusco.</p>
+      <ul class="serv-list">
+        <li>Sales y suplementos MRN Agro</li>
+        <li>Alimento balanceado en sacos</li>
+        <li>Maquinaria y equipos ligeros</li>
+        <li>Entrega a pie de rancho</li>
+      </ul>
+    </div>
+    <div class="serv-card">
+      <span class="serv-icon">📦</span>
+      <div class="serv-name">Carga general</div>
+      <p class="serv-desc">Mercancía general, consolidados y carga mixta en la ruta sur-sureste. Camión completo o servicio parcial.</p>
+      <ul class="serv-list">
+        <li>Carga seca en caja cerrada</li>
+        <li>Camión completo o parcial</li>
+        <li>Embalaje y aseguramiento</li>
+        <li>Factura electrónica CFDI 4.0</li>
+      </ul>
+    </div>
+    <div class="serv-card">
+      <span class="serv-icon">⚙️</span>
+      <div class="serv-name">Carga especializada</div>
+      <p class="serv-desc">Maquinaria pesada, equipos industriales, básculas y estructuras metálicas que requieren maniobra especial.</p>
+      <ul class="serv-list">
+        <li>Plataformas y lowboys</li>
+        <li>Carga sobredimensionada</li>
+        <li>Coordinación de maniobras</li>
+        <li>Escolta y permisos SCT</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FLOTA -->
+<section id="flota">
+  <div class="flota-layout">
+    <div>
+      <p class="section-eyebrow">Nuestra flota</p>
+      <h2 class="section-title">Volvo VNL —<br>confiabilidad<br>de largo alcance</h2>
+      <p class="section-desc">Operamos con tractocamiones Volvo VNL, referencia mundial en eficiencia, seguridad y durabilidad para transporte de larga distancia.</p>
+      <ul class="flota-features">
+        <li>
+          <span class="feat-icon">🛡️</span>
+          <div>
+            <div class="feat-title">Seguridad activa</div>
+            <div class="feat-desc">Frenado de emergencia, control de estabilidad y monitoreo de presión de llantas integrados.</div>
+          </div>
+        </li>
+        <li>
+          <span class="feat-icon">⛽</span>
+          <div>
+            <div class="feat-title">Eficiencia de combustible</div>
+            <div class="feat-desc">Motor Cummins ISX optimizado para rutas de montaña como el corredor Córdoba–Chiapas.</div>
+          </div>
+        </li>
+        <li>
+          <span class="feat-icon">📡</span>
+          <div>
+            <div class="feat-title">Monitoreo GPS</div>
+            <div class="feat-desc">Sistema FMC650 con telemetría CAN Bus J1939. Rastreo en tiempo real desde la oficina de Córdoba.</div>
+          </div>
+        </li>
+        <li>
+          <span class="feat-icon">🔧</span>
+          <div>
+            <div class="feat-title">Mantenimiento preventivo</div>
+            <div class="feat-desc">Programa de mantenimiento riguroso para garantizar disponibilidad y seguridad en cada viaje.</div>
+          </div>
+        </li>
+        <li>
+          <span class="feat-icon">👨‍✈️</span>
+          <div>
+            <div class="feat-title">Operadores certificados</div>
+            <div class="feat-desc">Licencia federal tipo E, experiencia en rutas de montaña y manejo de materiales especiales.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="volvo-visual">
+        <span class="volvo-emoji">🚛</span>
+        <div class="volvo-specs-grid">
+          <div class="vs-item">
+            <div class="vs-label">Marca</div>
+            <div class="vs-val">Volvo VNL</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">Motor</div>
+            <div class="vs-val">Cummins ISX</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">Potencia</div>
+            <div class="vs-val">450–600 HP</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">Transmisión</div>
+            <div class="vs-val">Automática / Manual</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">Suspensión</div>
+            <div class="vs-val">Neumática</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">GPS</div>
+            <div class="vs-val">FMC650 Teltonika</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">Cabina</div>
+            <div class="vs-val">Sleeper / Day cab</div>
+          </div>
+          <div class="vs-item">
+            <div class="vs-label">Norma</div>
+            <div class="vs-val">SCT · NOM-012</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUTAS -->
+<section id="rutas">
+  <div class="rutas-layout">
+    <div>
+      <p class="section-eyebrow">Cobertura de rutas</p>
+      <h2 class="section-title">Del Golfo<br>al Pacífico</h2>
+      <p class="section-desc">Conectamos los centros de producción de Veracruz con los mercados agropecuarios del Soconusco chiapaneco, pasando por la costa de Oaxaca.</p>
+
+      <div class="ruta-card principal">
+        <span class="ruta-badge">⭐ Ruta principal</span>
+        <div class="ruta-nombre">Córdoba — Soconusco</div>
+        <div class="ruta-tramo">Córdoba, Ver. → Mapastepec / Tapachula, Chis.</div>
+        <p class="ruta-desc">Ruta troncal de MRN. Conecta la zona cañera de Veracruz con los ranchos ganaderos y agroindustriales del Soconusco.</p>
+        <div class="ruta-data">
+          <span class="ruta-dato"><strong>~700 km</strong> · distancia</span>
+          <span class="ruta-dato"><strong>10–12 hrs</strong> · tiempo estimado</span>
+          <span class="ruta-dato"><strong>Diaria</strong> · frecuencia</span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-nombre">Costa de Oaxaca</div>
+        <div class="ruta-tramo">Córdoba → Salina Cruz → Pochutla → Soconusco</div>
+        <p class="ruta-desc">Ruta alterna por la costa del Pacífico. Acceso a ingenios, granjas y mercados de la costa oaxaqueña.</p>
+        <div class="ruta-data">
+          <span class="ruta-dato"><strong>~850 km</strong> · distancia</span>
+          <span class="ruta-dato"><strong>Bajo pedido</strong></span>
+        </div>
+      </div>
+
+      <div class="ruta-card">
+        <div class="ruta-nombre">Zona Cañera Veracruz</div>
+        <div class="ruta-tramo">Córdoba · Orizaba · Cosamaloapan · Papaloapan</div>
+        <p class="ruta-desc">Distribución local en la zona cañera y citrícola del centro-sur de Veracruz. Recogida en ingenios.</p>
+        <div class="ruta-data">
+          <span class="ruta-dato"><strong>Regional</strong></span>
+          <span class="ruta-dato"><strong>Disponibilidad inmediata</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-eyebrow">Tipos de carga</p>
+      <h2 class="section-title" style="font-size:2rem;">¿Qué<br>necesita<br>mover?</h2>
+      <div class="tipos-carga">
+        <div class="carga-item">
+          <span class="carga-icon">🍯</span>
+          <div>
+            <div class="carga-name">Melaza en pipa</div>
+            <div class="carga-desc">20,000 – 30,000 litros. Descarga en rancho o planta.</div>
+          </div>
+        </div>
+        <div class="carga-item">
+          <span class="carga-icon">🧂</span>
+          <div>
+            <div class="carga-name">Sales y suplementos</div>
+            <div class="carga-desc">Sacos de 25 kg, supersacos o granel. Insumos MRN Agro.</div>
+          </div>
+        </div>
+        <div class="carga-item">
+          <span class="carga-icon">🌽</span>
+          <div>
+            <div class="carga-name">Granos y forrajes</div>
+            <div class="carga-desc">Maíz, sorgo, pacas de heno. Caja seca o plataforma.</div>
+          </div>
+        </div>
+        <div class="carga-item">
+          <span class="carga-icon">⚖️</span>
+          <div>
+            <div class="carga-name">Maquinaria y equipo</div>
+            <div class="carga-desc">Básculas, equipos de pesaje, maquinaria agrícola ligera.</div>
+          </div>
+        </div>
+        <div class="carga-item">
+          <span class="carga-icon">📦</span>
+          <div>
+            <div class="carga-name">Carga general</div>
+            <div class="carga-desc">Mercancía paletizada o a granel en caja seca 53 pies.</div>
+          </div>
+        </div>
+        <div class="carga-item">
+          <span class="carga-icon">🏗️</span>
+          <div>
+            <div class="carga-name">Carga especial</div>
+            <div class="carga-desc">Sobredimensionada, frágil o que requiere maniobra especial.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGIA -->
+<section id="tecnologia">
+  <p class="section-eyebrow">Tecnología en flota</p>
+  <h2 class="section-title">Monitoreo y<br>control en<br>tiempo real</h2>
+  <p class="section-desc">MRN invierte en tecnología propia para brindar trazabilidad, seguridad y eficiencia en cada viaje.</p>
+  <div class="tec-grid">
+    <div class="tec-card">
+      <span class="tec-icon">📡</span>
+      <div class="tec-name">GPS FMC650</div>
+      <p class="tec-desc">Rastreador Teltonika con telemetría CAN Bus J1939. Posición en tiempo real, velocidad, RPM y consumo de combustible.</p>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">🖥️</span>
+      <div class="tec-name">Nodo de cabina ESP32</div>
+      <p class="tec-desc">Panel de control en cabina con pantalla ILI9341. Muestra datos del motor, peso por eje y alertas de manejo.</p>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">⚖️</span>
+      <div class="tec-name">Pesaje por eje</div>
+      <p class="tec-desc">Sistema de suspensión neumática con sensores de presión para pesaje en movimiento y cumplimiento NOM-012.</p>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">🗺️</span>
+      <div class="tec-name">Plataforma Wialon</div>
+      <p class="tec-desc">Monitoreo desde oficina en Córdoba. Geocercas, alertas de parada, reportes de ruta y consumo por viaje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <p class="section-eyebrow" style="color:var(--accent)">¿Cómo contratamos?</p>
+  <h2 class="section-title">Su carga en<br>cuatro pasos</h2>
+  <div class="proceso-grid">
+    <div class="paso-card">
+      <div class="paso-num">01</div>
+      <div class="paso-title">Nos contacta</div>
+      <p class="paso-desc">Por WhatsApp, teléfono o el formulario. Nos indica origen, destino, tipo de carga y fecha requerida.</p>
+    </div>
+    <div class="paso-card">
+      <div class="paso-num">02</div>
+      <div class="paso-title">Cotización</div>
+      <p class="paso-desc">En menos de 2 horas le enviamos tarifa con flete completo. Sin costos ocultos. Factura CFDI 4.0.</p>
+    </div>
+    <div class="paso-card">
+      <div class="paso-num">03</div>
+      <div class="paso-title">Programación</div>
+      <p class="paso-desc">Confirmamos fecha de recolección, asignamos operador y unidad. Le damos número de seguimiento GPS.</p>
+    </div>
+    <div class="paso-card">
+      <div class="paso-num">04</div>
+      <div class="paso-title">Entrega</div>
+      <p class="paso-desc">Su carga llega al destino con carta porte digital, evidencia fotográfica y comprobante de entrega.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <p class="section-eyebrow">Solicite su flete</p>
+  <h2 class="section-title">Cotice su<br>carga hoy</h2>
+  <div class="contact-layout">
+    <div>
+      <p class="section-desc">Para cotizaciones de flete, disponibilidad de unidades o cualquier consulta sobre rutas y cargas.</p>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Teléfono / WhatsApp</div>
+          <div class="contact-value">271-134-0478</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Correo electrónico</div>
+          <div class="contact-value">Mrnlogistica1@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Oficina principal</div>
+          <div class="contact-value">Calle 27 No. 505, Int. 3<br>Col. San Cayetano, Córdoba, Ver.</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🌿</div>
+        <div>
+          <div class="contact-label">Base Chiapas</div>
+          <div class="contact-value">Mapastepec, Chiapas<br>Región Soconusco</div>
+        </div>
+      </div>
+      <a href="https://wa.me/5212711340478?text=Hola%20MRN%2C%20quiero%20cotizar%20un%20flete" class="whatsapp-btn" target="_blank">
+        💬 Cotizar por WhatsApp
+      </a>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Nombre / Empresa" required />
+        <input type="tel" placeholder="Teléfono o WhatsApp" />
+        <input type="text" placeholder="Origen de la carga (ciudad, estado)" />
+        <input type="text" placeholder="Destino de entrega (ciudad, estado)" />
+        <select>
+          <option value="">— Tipo de carga —</option>
+          <option>Melaza en pipa</option>
+          <option>Sales y suplementos agropecuarios</option>
+          <option>Granos y forrajes</option>
+          <option>Maquinaria o equipo</option>
+          <option>Carga general</option>
+          <option>Carga especial / sobredimensionada</option>
+          <option>Otro</option>
+        </select>
+        <textarea placeholder="Detalles adicionales: peso aproximado, fecha requerida, frecuencia de viajes..."></textarea>
+        <button type="submit" class="btn-send">Solicitar cotización</button>
+      </form>
+      <p id="form-msg" style="margin-top:1rem; color:var(--mid); font-weight:600; display:none;">
+        ✅ Solicitud enviada. Le contactaremos en menos de 2 horas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MRN <span>Transporte</span></div>
+  <div class="footer-links">
+    <a href="index.html">MRN Logística</a>
+    <a href="melaza.html">MRN Melaza</a>
+    <a href="basculas.html">MRN Básculas</a>
+  </div>
+  <div>© 2026 MRN Logística S.A. de C.V. · Córdoba, Veracruz</div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+    e.target.reset();
+  }
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : 'rgba(255,255,255,0.75)';
+    });
+  });
+</script>
+</body>
+</html>
